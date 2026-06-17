@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+:root {
+  /* Drafting-paper surface */
+  --paper: #eef0e8;
+  --paper-raised: #f6f7f1;
+  --paper-sunken: #e3e6da;
+
+  /* Ink */
+  --ink: #1b2420;
+  --ink-soft: #535f57;
+  --ink-faint: #8a9389;
+
+  /* Linework */
+  --line: #c9cebb;
+  --line-strong: #a3aa92;
+
+  /* Accents */
+  --stake-orange: #c9582a;
+  --stake-orange-ink: #5c2710;
+  --survey-teal: #2f6b5e;
+  --survey-teal-ink: #163530;
+  --mustard: #b9842c;
+  --mustard-ink: #4f3411;
+  --signal-red: #a3372c;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-stake: var(--stake-orange);
+  --color-stake-ink: var(--stake-orange-ink);
+  --color-teal: var(--survey-teal);
+  --color-teal-ink: var(--survey-teal-ink);
+  --color-mustard: var(--mustard);
+  --color-mustard-ink: var(--mustard-ink);
+  --color-signal: var(--signal-red);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* Faint survey-grid backdrop, used sparingly behind hero/section breaks */
+.grid-field {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+
+.hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--line) 0,
+    var(--line) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pin-pulse {
+    animation: pin-pulse 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes pin-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--stake-orange);
+  outline-offset: 2px;
+}
